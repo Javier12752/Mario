@@ -1,0 +1,112 @@
+body{
+
+    font-size: 1.2rem;
+    box-sizing: border-box;
+
+}
+
+span{
+
+    font-weight: bold;
+
+}
+
+
+h1{
+
+    text-align: center;
+
+}
+
+img{
+
+    width: 8%;
+    margin: 5%;
+    
+
+    /*
+    nom del keyframe
+    duració 
+    ritmes de velocitat: entrar al mode developer
+        linear
+        ease-in=>lent a ràpid
+        ease-out=>ràpid lent
+        ease-in-out=>ràpid lent ràpid
+        cubic-bezier=>programes mode developer    
+        steps() 
+    delay->temps abans d'arranca l'animació
+    iteration-count=>infinite, cops que vols que es repeteixi
+    direction=>reverse, alternate, alternate-reverse
+    */
+    
+    animation-name: run;
+    animation-duration: 6s;
+    animation-timing-function: cubic-bezier(0.46, 0.45, 0.41, 0.99);
+    animation-iteration-count: 1;
+    direction: alternate;
+    animation-delay: 2s;
+    /*
+    per defecte és none
+    backwards=>s'aplica ja el 0%-delay-arranca i es manté
+    fowards=>es manté al final de l'animació
+    both=>es combinen les dues
+    */
+    animation-fill-mode: both;
+    
+    
+    /*animation: run 4s steps(15) infinite alternate;*/
+
+}
+
+/*
+programació del moviment amb media-query
+podem utilitzar from 0% to 100%
+*/
+
+@keyframes run{
+
+    /*
+    transform fa referència a un element i és tot el que sigui modificar-lo,
+    scale, translateX, rotate, rotate3D, matrix...
+    */
+
+    0%{
+    
+        transform: translateX(0);
+        border: 5px solid red;
+    
+    }
+
+    20%{
+
+        transform: translate(0vw, -100px);
+
+    }
+
+    40%{
+
+        transform: translate(0vw, 0px);
+
+    }
+
+    60%{
+
+        transform: translate(30vw, 0px);
+
+    }
+
+    80%{
+
+        transform: translate(70vw, -200px);
+
+    }
+
+    100%{
+    
+        transform: translateX(calc(100vw - 300px));
+        border: 5px solid black;
+    
+    }
+
+
+}
